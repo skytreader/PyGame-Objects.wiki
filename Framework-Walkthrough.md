@@ -21,4 +21,11 @@ The constructor for `GameLoopEvents` takes in a `GameConfig` object and a `GameS
 
 First, you need to define the condition for which your main [game loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. By default, this returns `True` so beware the infinite loop.
 
-Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop.
+Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop. For that you have the `loop_setup` method. This method is called after the PyGame display has been invoked and before the loop (of course).
+
+Finally, you can define what happens in the loop by overriding `loop_event`.
+
+## Event handling
+To handle events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event. If it is `pygame.KEYDOWN` (key press event), you need to pass a dictionary that maps the constants `GameLoopEvents.KEYCODE` to the key code and `GameLoopEvents.HANDLER` to the handler function. For all other PyGame Events, the second argument is just expected to be a handler function.
+
+Handler functions should expect one argument for the event.
