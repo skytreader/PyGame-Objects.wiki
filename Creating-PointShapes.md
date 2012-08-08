@@ -26,3 +26,12 @@ As discussed earlier, `PointShape` objects support limited animation. This comes
 `add_point` takes in two parameters, the second one optional. The first parameter is a `Point` object which is the point to be added to the list. The second parameter, when present, indicates the _index_ in the list in which this Point is added (remember how a `PointShape` drawn and remember that the list is zero-indexed).
 
 If the second parameter is not specified, the `Point` is added _at the end_ of the list.
+
+# Collision Detection
+`PointShape`s support collision detection but, as of now, it is only able to detect collision between fellow `PointShape` objects. The collision detection algorithm supported is similar to that of `pygame.Sprite`.
+
+First of all, note that `PointShape`s have a `collision_box` property (from `core.shape.CollisionBox`), similar to `pygame.Sprite.sprite`'s `rect`. This collision box is automatically managed by `PointShape` whenever the shape changes (say, due to translation or tranformation).
+
+To detect collision between two `PointShape`s apply the `has_collided` method of the `collision_box` of one `PointShape` to the `collision_box` of the other `PointShape`.
+
+Dirty code sample: `pointshape_a.collision_box.has_collided(pointshape_b.collision_box)`
