@@ -19,7 +19,7 @@ Because to add user control you must subclass...
 # GameLoopEvents
 The constructor for `GameLoopEvents` takes in a `GameConfig` object and a `GameScreen` object. There are several methods in `GameLoopEvents` which you must note.
 
-First, you need to define the condition for which your main [game loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. By default, this returns `True` so beware the infinite loop.
+First, you need to define the condition for which your main [game loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. `GameLoopEvents` uses `loop_invariant` to manage the `pygame.QUIT` event (i.e., the event triggered by clicking on a window's "close" button), so, unless you want to handle `pygame.QUIT` yourself, extending classes are advised to call on their parent's `loop_invariant` method and `and` the result with their own invariant condition.
 
 Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop. For that you have the `loop_setup` method. This method is called after the PyGame display has been invoked and before the loop (of course).
 
@@ -29,3 +29,10 @@ Finally, you can define what happens in the loop by overriding `loop_event`.
 To handle events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event. If it is `pygame.KEYDOWN` (key press event), you need to pass a dictionary that maps the constants `GameLoopEvents.KEYCODE` to the key code and `GameLoopEvents.HANDLER` to the handler function. For all other PyGame Events, the second argument is just expected to be a handler function.
 
 Handler functions should expect one argument for the event.
+
+### pygame.QUIT
+As noted above, the `pygame.QUIT` event is handled automatically. However, there's nothing preventing you from overriding this behavior. If, for some reason, you need to quit the program other than from `pygame.QUIT`, the `stop_loop` function has been provided. `stop_loop` takes one argument and is the default function invoked for `pygame.QUIT`. That said, `stop_loop` assumes that the argument passed is a PyGame event object but it does not use it anyway so you can pass anything you like.
+
+(Actually, stop_loop, as the name implies, stops the game loop and does not actually stop the program/close the window. However, as per PyGame Objects default behavior, `pygame.quit()` is invoked right after the loop.)
+
+As with everything in Python, I assume that we're all adults here and that no one overrides `stop_loop`. But if you really need to do so, make it so that it will have no need for it's sole parameter. Otherwise, things may break for you.
