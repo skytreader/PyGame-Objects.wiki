@@ -8,9 +8,14 @@ As discussed, images (and, consequently, sprites) are not scalable. For simple f
 `PointShape` objects also support collision detection with other `PointShape` objects. However there is still much work to be done. See [this issue](https://github.com/skytreader/PyGame-Objects/issues/3).
 
 # Creating PointShapes
-The `PointShape` constructor requires two optional arguments: the first one is a list of `core.shape.Point` objects which defines the shape while the other one is the stroke color of your `PointShape` when it get's drawn. The point list defaults to an empty list when not specified while the color defaults to black.
+The `PointShape` constructor requires two optional arguments: the first one is a list of `core.shape.Point` objects which defines the shape while the other one is the stroke color of your `PointShape` when it gets drawn. The point list defaults to an empty list when not specified while the color defaults to black.
 
 Note that the point list is drawn by connecting the first point with the second point, the second point with the third point, and so on. The last point is then connected to the first point to form a closed figure.
+
+## core.shape.Point
+This class represents 2D points. It holds two numbers, no more no less, as well as some common functions applied to Points like getting the Euclidean distance (`distance`) and checking for equality (`__eq__`).
+
+The x and y components of a Point can be accessed and set as properties. The class also defines the `__str__` method for printing out Points during debugging.
 
 # Basic Animation
 As discussed earlier, `PointShape` objects support limited animation. This comes in the form of translation and transformation.
