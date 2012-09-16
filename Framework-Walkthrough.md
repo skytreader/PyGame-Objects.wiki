@@ -19,7 +19,7 @@ Because to add user control you must subclass...
 # GameLoopEvents
 The constructor for `GameLoopEvents` takes in a `GameConfig` object and a `GameScreen` object. There are several methods in `GameLoopEvents` which you must note.
 
-First, you need to define the condition for which your main [game loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. `GameLoopEvents` uses `loop_invariant` to manage the `pygame.QUIT` event (i.e., the event triggered by clicking on a window's "close" button), so, unless you want to handle `pygame.QUIT` yourself, extending classes are advised to call on their parent's `loop_invariant` method and `and` the result with their own invariant condition.
+First, you need to define the condition for which your main [game loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. In the current code at the repo head (**and not** in [Milestone 1](https://github.com/skytreader/PyGame-Objects/tags); see more in the discussion about event handling below), `GameLoopEvents` uses `loop_invariant` to manage the `pygame.QUIT` event (i.e., the event triggered by clicking on a window's "close" button), so, unless you want to handle `pygame.QUIT` yourself, extending classes are advised to call on their parent's `loop_invariant` method and `and` the result with their own invariant condition.
 
 Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop. For that you have the `loop_setup` method. This method is called after the PyGame display has been invoked and before the loop (of course).
 
@@ -31,6 +31,8 @@ To handle events, override `attach_event_handlers` and call `add_event_handler` 
 Handler functions should expect one argument for the event.
 
 ### pygame.QUIT
+**Note:** Text below applies to the current code in the repo head and _not_ for [Milestone 1](https://github.com/skytreader/PyGame-Objects/tags).
+
 As noted above, the `pygame.QUIT` event is handled automatically. However, there's nothing preventing you from overriding this behavior. If, for some reason, you need to quit the program other than from `pygame.QUIT`, the `stop_loop` function has been provided. `stop_loop` takes one argument and is the default function invoked for `pygame.QUIT`. That said, `stop_loop` assumes that the argument passed is a PyGame event object but it does not use it anyway so you can pass anything you like.
 
 (Actually, stop_loop, as the name implies, stops the game loop and does not actually stop the program/close the window. However, as per PyGame Objects default behavior, `pygame.quit()` is invoked right after the loop.)
