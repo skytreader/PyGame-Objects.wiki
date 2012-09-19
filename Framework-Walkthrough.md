@@ -41,3 +41,14 @@ As noted above, the `pygame.QUIT` event is handled automatically. However, there
 (Actually, stop_loop, as the name implies, stops the game loop and does not actually stop the program/close the window. However, as per PyGame Objects default behavior, `pygame.quit()` is invoked right after the loop.)
 
 As with everything in Python, I assume that we're all adults here and that no one overrides `stop_loop`. But if you really need to do so, make it so that it will have no need for it's sole parameter. Otherwise, things may break for you.
+
+***
+
+# API Listing
+This section lists the methods available in each class and discusses them in a more organized and formal manner compared to above.
+
+## Game Screen
+`__init__(self, screen_dimensions)`
+Creates an instance of GameScreen. DO NOT instantiate images/surfaces here. Put instantiation code in setup() method.
+
+`screen_dimensions` is an iterable with at least two elements.
