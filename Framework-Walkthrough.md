@@ -48,7 +48,18 @@ As with everything in Python, I assume that we're all adults here and that no on
 This section lists the methods available in each class and discusses them in a more organized and formal manner compared to above.
 
 ## Game Screen
-`__init__(self, screen_dimensions)`
+
+### Properties
+`screen_size` (get only)
+
+### Functions
+`__init__(self, screen_dimensions)`  
 Creates an instance of GameScreen. DO NOT instantiate images/surfaces here. Put instantiation code in setup() method.
 
-`screen_dimensions` is an iterable with at least two elements.
+`screen_dimensions` is an iterable with at least two elements. `GameScreen` expects that the first element of `screen_dimensions` is the width while the second one is the height.
+
+`setup(self)`  
+Instantiate images/surfaces here. This method is invoked before the game loop starts.
+
+`draw_screen(self, window)`  
+Here is where you put the code that will draw the screen. By itself, this should only be concerned as to how the screen should look like for this iteration of the game loop and not on _how_ the screen came to be this way; encapsulate that elsewhere, in a Model, prefferrably.
