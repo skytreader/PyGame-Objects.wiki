@@ -52,7 +52,7 @@ This section lists the methods available in each class and discusses them in a m
 ### Properties
 `screen_size` (get only)
 
-### Functions
+### Methods
 `__init__(self, screen_dimensions)`  
 Creates an instance of GameScreen. DO NOT instantiate images/surfaces here. Put instantiation code in setup() method.
 
@@ -63,3 +63,30 @@ Instantiate images/surfaces here. This method is invoked before the game loop st
 
 `draw_screen(self, window)`  
 Here is where you put the code that will draw the screen. By itself, this should only be concerned as to how the screen should look like for this iteration of the game loop and not on _how_ the screen came to be this way; encapsulate that elsewhere, in a Model, prefferrably.
+
+## GameLoopEvents
+This class can be viewed as a game's controller. This allows you to set-up and specify what happens in a game loop.
+
+### Properties
+`config` (get only)  
+The current configuration of the game, as a `GameConfig` object.
+
+`game_screen` (get only)  
+The screen to which this `GameLoopEvents` is attached (in MVC parlance, the view to which this controller is attached).
+
+`event_handlers` (get only)  
+A dictionary mapping PyGame events to specific functions which get invoked when the specified event is triggered.
+
+`key_handlers` (get only)  
+A dictionary mapping key stroke values to specific functions which get invoked when the given key is pressed.
+
+## Methods
+`stop_loop`
+By default, this is the function that gets invoked in response to event `pygame.QUIT`. This simply breaks the game loop so that a `pygame.quit()` line gets executed. You may override this if you need specific behavior upon quitting (like telling the player "Nooooo!!! Your game needs you!!!"). Make sure to invoke the parent's `stop_loop` though so that you are sure that the loop gets broken.
+
+`add_event_handler`  
+Maps a given PyGame event to a function. After the invocation, whenever the given event arises, the mapped function is called.
+
+`event` should be taken from `pygame.event.get()`
+
+`handler` is a function which takes in arguments depending on the event to be handled.
