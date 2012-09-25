@@ -81,12 +81,20 @@ A dictionary mapping PyGame events to specific functions which get invoked when 
 A dictionary mapping key stroke values to specific functions which get invoked when the given key is pressed.
 
 ## Methods
-`stop_loop`
+`stop_loop(self, event)`  
 By default, this is the function that gets invoked in response to event `pygame.QUIT`. This simply breaks the game loop so that a `pygame.quit()` line gets executed. You may override this if you need specific behavior upon quitting (like telling the player "Nooooo!!! Your game needs you!!!"). Make sure to invoke the parent's `stop_loop` though so that you are sure that the loop gets broken.
 
-`add_event_handler`  
+`add_event_handler(self, event, handler)`  
 Maps a given PyGame event to a function. After the invocation, whenever the given event arises, the mapped function is called.
 
 `event` should be taken from `pygame.event.get()`
 
 `handler` is a function which takes in arguments depending on the event to be handled.
+
+**Note** that it is recommended that you place your calls to `add_event_handler` in...
+
+`attach_event_handlers(self)`  
+Really, just call them here. This method is, in turn, called at...
+
+`loop_setup(self)`  
+As noted above, you should override this method to set-up the objects and variables you will need in the loop. However, it is important that you _always_ call the `loop_setup` methods of your super classes. `GameLoopEvents`, for one, instantiates its own stuff here. Look-up a bit for an example.
