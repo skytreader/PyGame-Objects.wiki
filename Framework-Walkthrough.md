@@ -31,6 +31,8 @@ The `GameScreen` is drawn by the `loop_event` method of `GameLoopEvents` (the ma
 ## Event handling
 To handle events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event. If it is `pygame.KEYDOWN` (key press event), you need to pass a dictionary that maps the constants `GameLoopEvents.KEYCODE` to the key code and `GameLoopEvents.HANDLER` to the handler function. For all other PyGame Events, the second argument is just expected to be a handler function.
 
+A lis of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
+
 Handler functions should expect one argument for the event.
 
 ### pygame.QUIT
