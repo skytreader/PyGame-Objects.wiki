@@ -9,6 +9,9 @@ To add your own settings, just create new properties and setters, done through [
 
 After deciding your game's settings in `GameConfig`, you can then subclass...
 
+# GameModel
+`GameModel`s are the loosest objects in terms of form. The purpose for these objects is to keep track of the state of the game. Beyond that, a `GameModel` is required to have a `render` function, taking in arbitrary arguments. Other components of the framework may call this function to help render the game screen. The render function must return an object which your `GameScreen` knows how to render.
+
 # GameScreen
 The constructor for `GameScreen` takes in a single argument for the screen dimensions. Screen dimensions is expressed as an iterable (list, tuple, etc.) which has at least two elements: the width and the height, in that order. By default, in case your iterable has more than two elements, `GameScreen` will expect them to be the first two elements.
 
