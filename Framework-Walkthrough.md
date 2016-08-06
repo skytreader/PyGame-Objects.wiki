@@ -1,16 +1,27 @@
 A.K.A, how to make anything work? This will show you how by discussing almost everything in `core.py`
 
-To get started, first you need to create a...
+In theory, something like the following should give you a correct, albeit useless, PyGame app:
+
+```
+from components.core import *
+
+config = GameConfig()
+model = GameModel()
+screen = GameScreen(config.get_config_val("window_size"), model)
+loop_events = GameLoopEvents(config, screen)
+loop = GameLoop(loop_events)
+loop.go()
+```
+
+The created objects are explained below. Note that in actual usage, you may want to take in different arguments for your components.
 
 # GameConfig
-`GameConfig` contains settings for games. Right now, there are only four available settings: clock rate, window size, window title, and frame rate. But of course, there's nothing stopping you from subclassing `GameConfig` to add in your own settings. Each setting is actually just a property of `GameConfig`.
-
-To add your own settings, just create new properties and setters, done through [Python decorators](http://www.artima.com/weblogs/viewpost.jsp?thread=240808). It is important that you do them using decorators and not through making class attributes public. You will know why later but, for now, suffice it to say that you must call `self.notify_subscribers()` at the end of every setter.
+`GameConfig` contains settings for games. By default there three available settings: `window_size`, `window_title`, and `frame_rate`. You can add more settings via `set_config_val` and retrieve them via `get_config_val`. You can also set other components of your game to be notified when a particular configuration value changes by subscribing them to the config.
 
 After deciding your game's settings in `GameConfig`, you can then subclass...
 
 # GameModel
-`GameModel`s are the loosest objects in terms of form. The purpose for these objects is to keep track of the state of the game. Beyond that, a `GameModel` is required to have a `render` function, taking in arbitrary arguments. Other components of the framework may call this function to help render the game screen. The render function must return an object which your `GameScreen` knows how to render.
+`GameModel`s are the loosest components in terms of form. The purpose for these objects is to keep track of the state of the game. Beyond that, a `GameModel` is required to have a `render` function, taking in arbitrary arguments. Other components of the framework may call this function to help render the game screen. The render function must return an object which your `GameScreen` knows how to render.
 
 # GameScreen
 The constructor for `GameScreen` takes in a single argument for the screen dimensions. Screen dimensions is expressed as an iterable (list, tuple, etc.) which has at least two elements: the width and the height, in that order. By default, in case your iterable has more than two elements, `GameScreen` will expect them to be the first two elements.
