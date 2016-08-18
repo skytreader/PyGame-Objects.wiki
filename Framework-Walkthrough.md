@@ -13,7 +13,7 @@ loop = GameLoop(loop_events)
 loop.go()
 ```
 
-The created objects are explained below. Note that in actual usage, you may want to take in different arguments for your components.
+The created objects are explained below. Note that in actual usage, you may want to take in different arguments for your components. The descriptions below describe the classes as written in `components.core`.
 
 # GameConfig
 `GameConfig` contains settings for games. By default there three available settings: `window_size`, `window_title`, and `frame_rate`. You can add more settings via `set_config_val` and retrieve them via `get_config_val`. You can also set other components of your game to be notified when a particular configuration value changes by subscribing them to the config.
@@ -24,7 +24,7 @@ After deciding your game's settings in `GameConfig`, you can then subclass...
 `GameModel`s are the loosest components in terms of form. The purpose for these objects is to keep track of the state of the game. Beyond that, a `GameModel` is required to have a `render` function, taking in arbitrary arguments. Other components of the framework may call this function to help render the game screen. The render function must return an object which your `GameScreen` knows how to render.
 
 # GameScreen
-The constructor for `GameScreen` takes in a single argument for the screen dimensions. Screen dimensions is expressed as an iterable (list, tuple, etc.) which has at least two elements: the width and the height, in that order. By default, in case your iterable has more than two elements, `GameScreen` will expect them to be the first two elements.
+The constructor for `GameScreen` takes in an argument for the screen dimensions and an instance of the `GameModel` to represent. Screen dimensions is expressed as an iterable (list, tuple, etc.) which has at least two elements: the width and the height, in that order. By default, in case your iterable has more than two elements, `GameScreen` will expect them to be the first two elements.
 
 `GameScreen` is responsible for loading and drawing all the elements of your screen. Instantiate all PyGame Surfaces in `setup`. Then, override `draw_screen` to draw all that needs to be drawn. At the end, the most you should have with `GameScreen` are some animations. No user control.
 
@@ -45,7 +45,7 @@ The `GameScreen` is drawn by the `loop_event` method of `GameLoopEvents` (the ma
 ## Event handling
 To handle events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event. If it is `pygame.KEYDOWN` (key press event), you need to pass a dictionary that maps the constants `GameLoopEvents.KEYCODE` to the key code and `GameLoopEvents.HANDLER` to the handler function. For all other PyGame Events, the second argument is just expected to be a handler function.
 
-A lis of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
+A list of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
 
 Handler functions should expect one argument for the event.
 
