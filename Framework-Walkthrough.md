@@ -7,7 +7,7 @@ from components.core import *
 
 config = GameConfig()
 model = GameModel()
-screen = GameScreen(config.get_config_val("window_size"), model)
+screen = GameScreen(config, model)
 loop_events = GameLoopEvents(config, screen)
 loop = GameLoop(loop_events)
 loop.go()
@@ -16,7 +16,14 @@ loop.go()
 The created objects are explained below. Note that in actual usage, you may want to take in different arguments for your components. The descriptions below describe the classes as written in `components.core`.
 
 # GameConfig
-`GameConfig` contains settings for games. By default there three available settings: `window_size`, `window_title`, and `frame_rate`. You can add more settings via `set_config_val` and retrieve them via `get_config_val`. You can also set other components of your game to be notified when a particular configuration value changes by subscribing them to the config.
+`GameConfig` contains settings for games. By default the available settings are:
+
+- `window_size` - tuple indicating the dimensions of the window expressed as (width, height)
+- `window_title` - string for the window's title
+- `frame_rate` - integer for the frame rate
+- `debug_mode` - boolean indicating if the screen should show debugging data. 
+
+You can add more settings via `set_config_val` and retrieve them via `get_config_val`. You can also set other components of your game to be notified when a particular configuration value changes by subscribing them to the config.
 
 After deciding your game's settings in `GameConfig`, you can then subclass...
 
@@ -24,7 +31,7 @@ After deciding your game's settings in `GameConfig`, you can then subclass...
 `GameModel`s are the loosest components in terms of form. The purpose for these objects is to keep track of the state of the game. Beyond that, a `GameModel` is required to have a `render` function, taking in arbitrary arguments. Other components of the framework may call this function to help render the game screen. The render function must return an object which your `GameScreen` knows how to render.
 
 # GameScreen
-The constructor for `GameScreen` takes in an argument for the screen dimensions and an instance of the `GameModel` to represent. Screen dimensions is expressed as an iterable (list, tuple, etc.) which has at least two elements: the width and the height, in that order. By default, in case your iterable has more than two elements, `GameScreen` will expect them to be the first two elements.
+The constructor for `GameScreen` takes in an argument for the game's configuration and an instance of the `GameModel` to represent.
 
 `GameScreen` is responsible for loading and drawing all the elements of your screen. Instantiate all PyGame Surfaces in `setup`. Then, override `draw_screen` to draw all that needs to be drawn. At the end, the most you should have with `GameScreen` are some animations. No user control.
 
