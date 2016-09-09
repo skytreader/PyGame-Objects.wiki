@@ -28,7 +28,11 @@ You can add more settings via `set_config_val` and retrieve them via `get_config
 After deciding your game's settings in `GameConfig`, you can then subclass...
 
 # GameModel
-`GameModel`s are the loosest components in terms of form. The purpose for these objects is to keep track of the state of the game. Beyond that, a `GameModel` is required to have a `render` function, taking in arbitrary arguments. Other components of the framework may call this function to help render the game screen. The render function must return an object which your `GameScreen` knows how to render.
+`GameModel`s are the loosest components in terms of form. The purpose for these objects is to keep track of the state of the game. The methods of `GameModel` may help you organize your code but are not strictly necessary.
+
+`render` takes in arbitrary arguments and should return an object which your `GameScreen` knows how to render (i.e., return "instructions" on how to convert the current game state into pixels).
+
+`is_endgame` checks the state of the game for win/lose condition. Note that not all games may have a defined win/lose condition. This method returns `False` by default.
 
 # GameScreen
 The constructor for `GameScreen` takes in an argument for the game's configuration and an instance of the `GameModel` to represent.
