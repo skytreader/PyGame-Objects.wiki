@@ -50,9 +50,6 @@ Next, you need to mind the objects which you need in your loop. Surely, it won't
 
 Finally, you can define what happens in the loop by overriding `loop_event`.
 
-## When is my GameScreen drawn in all this?
-The `GameScreen` is drawn by the `loop_event` method of `GameLoopEvents` (the main one, not just _any_ `GameLoopEvents` class). Therefore, when extending any `GameLoopEvents` class, it is important to call the parent's method so that it eventually cascades to drawing the screen.
-
 ## Event handling
 To handle events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event.
 
