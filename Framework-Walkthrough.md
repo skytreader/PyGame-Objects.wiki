@@ -20,7 +20,7 @@ The created objects are explained below. Note that in actual usage, you may want
 
 - `window_size` - tuple indicating the dimensions of the window expressed as (width, height)
 - `window_title` - string for the window's title
-- `frame_rate` - integer for the frame rate
+- `clock_rate - integer for the frame rate
 - `debug_mode` - boolean indicating if the screen should show debugging data. 
 
 You can add more settings via `set_config_val` and retrieve them via `get_config_val`. You can also set other components of your game to be notified when a particular configuration value changes by subscribing them to the config.
