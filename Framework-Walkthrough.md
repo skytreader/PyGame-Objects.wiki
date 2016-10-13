@@ -20,10 +20,21 @@ The created objects are explained below. Note that in actual usage, you may want
 
 - `window_size` - tuple indicating the dimensions of the window expressed as (width, height)
 - `window_title` - string for the window's title
-- `clock_rate - integer for the frame rate
+- `clock_rate` - integer for the frame rate
 - `debug_mode` - boolean indicating if the screen should show debugging data. 
+- `log_to_terminal` - boolean indicating if the app should log to terminal as well. Enabling this will also write the log to a file.
 
 You can add more settings via `set_config_val` and retrieve them via `get_config_val`. You can also set other components of your game to be notified when a particular configuration value changes by subscribing them to the config.
+
+## Reading from a file
+You can configure your game from a config file. To read from a file, just invoke the `load_from_file` method of the `GameConfig` instance. As of now, we are only supporting JSON format.
+
+```
+config = GameConfig()
+config.load_from_file(open("config.json"))
+```
+
+Note that `load_from_file` will not overwrite existing config values. Even when loading from file, the defaults as discussed above will stay unless explicitly reconfigured in the file.
 
 After deciding your game's settings in `GameConfig`, you can then subclass...
 
