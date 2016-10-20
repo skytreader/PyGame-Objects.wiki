@@ -25,11 +25,7 @@ Utuokoe, na yule, muovu e milele!
 
 # Structure
 
-The structure of a branching dialog file is as follows.
-
-The first line is the keyword `START:`. This is optionally followed by a string of dialogue. If the string of dialogue is present, this means that the player's avatar initiates the conversation and this string is the _reply_ to the player's prompt.
-
-This is followed by several sections which follow the format,
+A branching dialog file is composed of one or more sections. A section is structures as follows:
 
 ```
 [section_label]
@@ -37,12 +33,14 @@ This is followed by several sections which follow the format,
 
 <reply>
 
-result
+result1, result2, ...
 ```
 
 Where:
-- `section_label` contains no spaces.
-- `<option>` and `<reply>` is a string of dialogue.
-- `result` is the label of another section to which the script jumps to after this section of the dialogue.
+- `section_label` contains alphanumeric characters, underscores, dots, and dashes.
+- `<option>` and `<reply>` is a string of dialogue. By convention the option always comes from the player.
+- `result1, result2, ...` are the labels of the possible sections to which the conversation can branch of to.
 
-The section `END` is a special section that terminates the whole conversation.
+The section `END` is a special section that terminates the whole conversation. No section may have that label.
+
+The first section should always be the special section labeled `START`. Unlike ordinary sections, this may only have at most one string of dialogue following it or none at all. If the string of dialogue is present, this will be taken as the response to the player's interaction with the character.
