@@ -44,3 +44,8 @@ Where:
 The section `END` is a special section that terminates the whole conversation. No section may have that label.
 
 The first section should always be the special section labeled `START`. Unlike ordinary sections, this may only have at most one string of dialogue following it or none at all. If the string of dialogue is present, this will be taken as the response to the player's interaction with the character.
+
+# Features
+
+**Debugger**
+- Should fail to parse the dialog file if a section label was used but not specified.
