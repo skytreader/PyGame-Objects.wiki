@@ -6,7 +6,7 @@ Branching dialog files are meant to be readable by both programmers and non-prog
 
 This assumes that the player is represented in the game by an **avatar** regardless of perspective. We also assume that in initiating conversations the player is a silent protagonist (i.e., in no conversation will the player ever be the first party to actually _say_ a string of dialogue). This is neatly patterned after _Skyrim_.
 
-A **string of dialog** is a sequence of non-empty lines. The start of the first line of a string of dialog may contain keywords but the rest should be taken as pure dialog. The example below shows _two_ strings of dialog.
+A **string of dialog** or **dialog string** is a sequence of non-empty lines. The start of the first line of a string of dialog may contain keywords but the rest should be taken as pure dialog. The example below shows _two_ strings of dialog.
 
 ```
 Baba yetu, yetu uliye
@@ -48,4 +48,8 @@ The first section should always be the special section labeled `START`. Unlike o
 # Features
 
 **Debugger**
-- Should fail to parse the dialog file if a section label was used but not specified.
+
+Should fail if:
+- a section label was used but not specified.
+- START and END sections are not present.
+- START has two dialog strings.
