@@ -50,8 +50,13 @@ The first section should always be the special section labeled `START`. Unlike o
 **Debugger**
 
 Should fail if:
+
 1. a section label was used but not specified.
 2. START and END sections are not present.
 3. START has two dialog strings.
 
 Note that if there are no sections other than START then it is a one-off dialog, not a conversation. The first condition above should be thoroughly checked for this.
+
+Should warn about:
+
+1. unreachable sections.
