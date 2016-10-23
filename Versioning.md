@@ -8,7 +8,7 @@ version numbers.
 
 Patches and minor versions (whichever needs updating) will be updated weekly.
 Again, they will only be updated, if and only if changes which merit that
-update were pushed within the week.
+update were pushed within the week. During the week, the version string will have a "-dev" suffix. A commit made on Sundays (usually GMT+8) will remove the "-dev" suffic marking off the version increment as final.
 
 Missing tests/coverage are considered bugs.
 
