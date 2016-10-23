@@ -39,7 +39,7 @@ result1, result2, ...
 Where:
 - `section_label` contains alphanumeric characters, underscores, dots, and dashes.
 - `<option>` and `<reply>` is a string of dialogue. By convention the option always comes from the player.
-- `result1, result2, ...` are the labels of the possible sections to which the conversation can branch of to.
+- `result1, result2, ...` are the labels of the possible sections to which the conversation can branch of to. No matter how many possible branches this may lead to, or the length of the labels used, this will only span a single line.
 
 The section `END` is a special section that terminates the whole conversation. No section may have that label.
 
