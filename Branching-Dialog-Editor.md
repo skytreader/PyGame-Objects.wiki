@@ -60,3 +60,10 @@ Note that if there are no sections other than START then it is a one-off dialog,
 Should warn about:
 
 1. unreachable sections.
+
+# Issues/To figure out
+
+Consider these points but they may be left-out.
+
+1. If we are gunning for _Skyrim_-style conversations, recall that a _Skyrim_ conversation may have multiple options for _beginning_ a conversation.
+2. Conversation may depend not just on a pre-planned tree of possibilities but also on in-game status: the player's skills, the state of some mission, etc.
