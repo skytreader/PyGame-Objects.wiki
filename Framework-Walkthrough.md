@@ -74,13 +74,16 @@ A list of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can
 Handler functions should expect one argument for the event (not counting `self`, if present).
 
 ### pygame.QUIT
-**Note:** Text below applies to the current code in the repo head and _not_ for [Milestone 1](https://github.com/skytreader/PyGame-Objects/tags).
 
 As noted above, the `pygame.QUIT` event is handled automatically. However, there's nothing preventing you from overriding this behavior. If, for some reason, you need to quit the program other than from `pygame.QUIT`, the `stop_loop` function has been provided. `stop_loop` takes one argument and is the default function invoked for `pygame.QUIT`. That said, `stop_loop` assumes that the argument passed is a PyGame event object but it does not use it anyway so you can pass anything you like.
 
 (Actually, stop_loop, as the name implies, stops the game loop and does not actually stop the program/close the window. However, as per PyGame Objects default behavior, `pygame.quit()` is invoked right after the loop.)
 
 As with everything in Python, I assume that we're all adults here and that no one overrides `stop_loop`. But if you really need to do so, make it so that it will have no need for it's sole parameter. Otherwise, things may break for you.
+
+### The debug queue
+
+If you want to display debug logs in the same window where your game renders, use the `debug_queue` member of `GameLoopEvents`. This offers the method `log` which takes in a string for the log message. There is an optional second parameter `level` which indicates the severity level of the log. This works the same way as Python's native `logging` library.
 
 ***
 
