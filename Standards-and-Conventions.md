@@ -7,3 +7,9 @@ When a method or function requires geometric point as input, take in a tuple so 
 They will always be specified as (width, height) for sizes or (row, col) for actual coordinates.
 
 An exemption is when the class/method requiring it already makes explicit assumptions on the dimensionality of data.
+
+# Variable/parameter naming
+
+`window` refers to a Pygame surface, specifically one returned by `pygame.display.set_mode`.
+
+`screen` refers to an instance of `components.core.GameScreen`.
