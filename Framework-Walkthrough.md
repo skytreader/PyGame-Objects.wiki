@@ -61,6 +61,19 @@ Next, you need to mind the objects which you need in your loop. Surely, it won't
 
 Finally, you can define what happens in the loop by overriding `loop_event`.
 
+## Stopping the game
+
+There are two ways to break the game loop (see next section): via the `loop_invariant` or by straight up calling `stop_loop`.
+
+By default, the two check the same condition but they are given distinction as follows:
+
+- The `loop_invariant` is supposed to signify whether the main _game_ loop should continue.
+- The `stop_main`, when called, should kill the _whole app_.
+
+# The GameLoop
+
+This class aggregates all the other classes and runs your game. Handles most of the boilerplate you learn in basic PyGame tutorials.
+
 ## Event handling
 To handle events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event.
 
