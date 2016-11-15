@@ -55,15 +55,15 @@ Because to add user control you must subclass...
 # GameLoopEvents
 The constructor for `GameLoopEvents` takes in a `GameConfig` object and a `GameScreen` object. There are several methods in `GameLoopEvents` which you must note.
 
-First, you need to define the condition for which your main [game loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. In the current code at the repo head (**and not** in [Milestone 1](https://github.com/skytreader/PyGame-Objects/tags); see more in the discussion about event handling below), `GameLoopEvents` uses `loop_invariant` to manage the `pygame.QUIT` event (i.e., the event triggered by clicking on a window's "close" button), so, unless you want to handle `pygame.QUIT` yourself, extending classes are advised to call on their parent's `loop_invariant` method and `and` the result with their own invariant condition.
+First, you need to define the condition for which your main [_game_ loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. This class also features a way to kill the _whole app_ (not just the game loop). See dedicated subsection below.
 
-Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop. For that you have the `loop_setup` method. This method is called after the PyGame display has been invoked and before the loop (of course).
+Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop. For that you have the `loop_setup` method. This method is called after the PyGame display has been invoked (with `invoke_window`) and before the loop (of course).
 
 Finally, you can define what happens in the loop by overriding `loop_event`.
 
 ## Stopping the game
 
-There are two ways to break the game loop (see next section): via the `loop_invariant` or by straight up calling `stop_loop`.
+There are two ways to break the game loop (see next section): via the `loop_invariant` or by straight up calling `stop_main`.
 
 By default, the two check the same condition but they are given distinction as follows:
 
