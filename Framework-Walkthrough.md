@@ -59,7 +59,9 @@ First, you need to define the condition for which your main [_game_ loop](http:/
 
 Next, you need to mind the objects which you need in your loop. Surely, it won't do to instantiate them on every iteration of the loop. For that you have the `loop_setup` method. This method is called after the PyGame display has been invoked (with `invoke_window`) and before the loop (of course).
 
-Finally, you can define what happens in the loop by overriding `loop_event`.
+At this point, you're ready to actually define what happens in your game. The `loop_event` methods allow you to specify the events which the player does not control. Here you can decide on the laws of the game like who takes damage or who gets the score.
+
+Finally, to catch user interaction and game events, you need the `attach_event_handlers` and `add_event_handler` methods. `add_event_handler` takes a [Pygame event](https://www.pygame.org/docs/ref/event.html) and a function to be called when the specified event takes place (**note** the necessary additional wrappings when the event needed is a _particular_ key press, see below). `attach_event_handlers`, on the other hand, is where you are supposed to do all your calls to `add_event_handler`.
 
 ## Stopping the game
 
@@ -69,6 +71,10 @@ By default, the two check the same condition but they are given distinction as f
 
 - The `loop_invariant` is supposed to signify whether the main _game_ loop should continue.
 - The `stop_main`, when called, should kill the _whole app_.
+
+## Handling specific key presses.
+
+When calling `add_event_handler` for a specific key (say, you want your player to go up when the 'W' key is pressed), you need to wrap your handler function to a `GameLoopEvents.KeyboardHandlerMapping` object. The constructor of `KeyboardHandlerMapping` takes a keycode (Pygame provides a [handy reference](https://www.pygame.org/docs/ref/key.html)) and the actual event handler for that specific keycode. The resulting object is what you then pass to `add_event_handler`.
 
 # The GameLoop
 
