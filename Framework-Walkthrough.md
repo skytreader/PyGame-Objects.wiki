@@ -63,14 +63,14 @@ At this point, you're ready to actually define what happens in your game. The `l
 
 To handle user-events, override `attach_event_handlers` and call `add_event_handler` from there. `add_event_handler` expects two arguments. The first one is the PyGame Event object to be handled. The form of the second argument depends on the event.
 
-For mouse events (e.g., `pygame.MOUSEBUTTONDOWN`) the second argument is expected to be a function. If it is `pygame.KEYDOWN` (key press event), you need to pass an instance of `GameLoopEvents.KeyboardHandlerMapping`. It has two parameters:
+For mouse events (e.g., `pygame.MOUSEBUTTONDOWN`) the second argument is expected to be a handler function. Handler functions should expect one argument for the event (not counting `self`, if present).
+
+However, if the event is `pygame.KEYDOWN` (key press event), you need to pass an instance of `GameLoopEvents.KeyboardHandlerMapping`. It has two parameters:
 
 - `keycode` to indicate the key that must be handled
 - `handler` the handler function---same provisions as the function you pass for the second argument for mouse events.
 
 A list of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
-
-Handler functions should expect one argument for the event (not counting `self`, if present).
 
 ## Stopping the game
 
