@@ -10,6 +10,10 @@ Make sure that all rendering in your game happens within your GameScreen's `draw
 
 Make sure that you instantiated the super class of all the framework components. Specifically, `GameLoopEvents` must be instantiated (via super calls) and that its `loop_events` method must be called. However, as it stands, there should be no reason to override `loop_events`.
 
+## I get a window but the components are not rendering.
+
+Check that the config passed to your game does not declare a window size of (0, 0) (note that this defaults to (0, 0) in case no value is supplied). See also https://github.com/skytreader/PyGame-Objects/issues/32.
+
 # Using debug mode
 
 To use debug mode, use a `GameConfig` with the `debug_mode` config val set to `True`. To display the debug logs _within_ the game, use `self.debug_queue.log` in your `GameLoopEvents` class.
