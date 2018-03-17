@@ -8,6 +8,10 @@ They will always be specified as (width, height) for sizes or (row, col) for act
 
 An exemption is when the class/method requiring it already makes explicit assumptions on the dimensionality of data.
 
+# Drawing Rectangles
+
+To lessen cognitive overload from vanilla PyGame, rectangles are always described as `(upper_left_x, upper_left_y, block_width, block_height)`. Classes which abstract rectangles should provide a way to express/convert the abstractions into this form.
+
 # Variable/parameter naming
 
 `window` refers to a Pygame surface, specifically one returned by `pygame.display.set_mode`.
