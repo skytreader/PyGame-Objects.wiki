@@ -48,7 +48,12 @@ After deciding your game's settings in `GameConfig`, you can then subclass...
 # GameScreen
 The constructor for `GameScreen` takes in an argument for the game's configuration and an instance of the `GameModel` to represent.
 
-`GameScreen` is responsible for loading and drawing all the elements of your screen. Instantiate all PyGame Surfaces in `setup`. Then, override `draw_screen` to draw all that needs to be drawn. At the end, the most you should have with `GameScreen` are some animations. No user control.
+`GameScreen` is responsible for loading and drawing all the elements of your screen. Instantiate all PyGame Surfaces/sprites/Drawables in `setup`. Then, this class provides two kinds of methods for drawing your screen:
+
+- override `draw_unchanging` to draw the unchanging elements of your screen like the HUD components.
+- override `draw_screen` to draw all that needs to be drawn and which might change depending on the game state.
+
+At the end, the most you should have with `GameScreen` are some animations. No user control.
 
 Because to add user control you must subclass...
 
