@@ -70,7 +70,53 @@ To handle user-events, override `attach_event_handlers` and call `add_event_hand
 
 For mouse events (e.g., `pygame.MOUSEBUTTONDOWN`) the second argument is expected to be a handler function. Handler functions should expect one argument for the event (not counting `self`, if present).
 
+**Example handling non-keyboard events:**
+
+```
+class SampleGameLoopEvents(GameLoopEvents):
+
+    def __init__(self, screen, config):
+        super(SampleGameLoopEvents, self).__init__(screen, config)
+
+    def __mouse_click(self, event):
+        # Do something
+        pass
+
+    def attach_event_handlers(self):
+        # Just for best practice
+        super(GameLoopEvents, self).attach_event_handlers()
+
+        button_down_event = pygame.event.Event(pygame.MOUSEBUTTONDOWN)
+        self.add_event_handler(button_down_event, self.__mouse_click)
+```
+
 However, if the event is `pygame.KEYDOWN` (key press event), you need to create an instance of `GameLoopEvents.KeyControls` in your your `GameLoopEvents` object, and register the keys to listen to. `GameLoopEvents.KeyControls.register_key` takes in a pygame key code (i.e., `pygame.K_*` constants) and the event handler function. This `KeyControls` object is then registered to the keydown event in `attach_event_handlers`.
+
+**Example handling keyboard-based events**
+
+```
+class SampleGameLoopEvents(GameLoopEvents):
+
+    def __init__(self, screen, config):
+        super(SampleGameLoopEvents, self).__init__(screen, config)
+        self.key_controls = GameLoopEvents.KeyControls()
+        self.key_controls.register_key(
+            pygame.K_UP,
+            lambda event: event
+        )
+        self.key_controls.register_key(pygame.K_DOWN, self.__keydown)
+
+    def __keydown(self, event):
+        # Do something
+        pass
+
+    def attach_event_handlers(self):
+        # Just for best practice
+        super(GameLoopEvents, self).attach_event_handlers()
+
+        keydown_event = pygame.event.Event(pygame.KEYDOWN)
+        self.add_event_handler(keydown_event, self.key_controls)
+```
 
 A list of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
 
