@@ -2,7 +2,7 @@ A.K.A, how to make anything work? This will show you how by discussing almost ev
 
 In theory, something like the following should give you a correct, albeit useless, PyGame app:
 
-```
+```python
 from components.core import *
 
 config = GameConfig()
@@ -29,7 +29,7 @@ You can add more settings via `set_config_val` and retrieve them via `get_config
 ## Reading from a file
 You can configure your game from a config file. To read from a file, just invoke the `load_from_file` method of the `GameConfig` instance. As of now, we are only supporting JSON format.
 
-```
+```python
 config = GameConfig()
 config.load_from_file(open("config.json"))
 ```
@@ -72,7 +72,7 @@ For mouse events (e.g., `pygame.MOUSEBUTTONDOWN`) the second argument is expecte
 
 **Example handling non-keyboard events:**
 
-```
+```python
 class SampleGameLoopEvents(GameLoopEvents):
 
     def __init__(self, screen, config):
@@ -94,7 +94,7 @@ However, if the event is `pygame.KEYDOWN` (key press event), you need to create 
 
 **Example handling keyboard-based events**
 
-```
+```python
 class SampleGameLoopEvents(GameLoopEvents):
 
     def __init__(self, screen, config):
