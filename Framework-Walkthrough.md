@@ -90,7 +90,7 @@ class SampleGameLoopEvents(GameLoopEvents):
         self.add_event_handler(button_down_event, self.__mouse_click)
 ```
 
-However, if the event is `pygame.KEYDOWN` (key press event), you need to create an instance of `GameLoopEvents.KeyControls` in your your `GameLoopEvents` object, and register the keys to listen to. `GameLoopEvents.KeyControls.register_key` takes in a pygame key code (i.e., `pygame.K_*` constants) and the event handler function. This `KeyControls` object is then registered to the keydown event in `attach_event_handlers`.
+However, if the event is `pygame.KEYDOWN` (key press event), you need to create an instance of `GameLoopEvents.KeyControls` in your your `GameLoopEvents` object, and register the keys to listen to. `GameLoopEvents.KeyControls.register_key` takes in a pygame key code (i.e., `pygame.K_*` constants) and the event handler function. This `KeyControls` object has a `handle` method which is then registered to the keydown event in `attach_event_handlers`.
 
 **Example handling keyboard-based events**
 
@@ -115,7 +115,7 @@ class SampleGameLoopEvents(GameLoopEvents):
         super(GameLoopEvents, self).attach_event_handlers()
 
         keydown_event = pygame.event.Event(pygame.KEYDOWN)
-        self.add_event_handler(keydown_event, self.key_controls)
+        self.add_event_handler(keydown_event, self.key_controls.handle)
 ```
 
 A list of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
