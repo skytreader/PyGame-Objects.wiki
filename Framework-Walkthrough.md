@@ -70,10 +70,7 @@ To handle user-events, override `attach_event_handlers` and call `add_event_hand
 
 For mouse events (e.g., `pygame.MOUSEBUTTONDOWN`) the second argument is expected to be a handler function. Handler functions should expect one argument for the event (not counting `self`, if present).
 
-However, if the event is `pygame.KEYDOWN` (key press event), you need to pass an instance of `GameLoopEvents.KeyboardHandlerMapping`. It has two parameters:
-
-- `keycode` to indicate the key that must be handled
-- `handler` the handler function---same provisions as the function you pass for the second argument for mouse events.
+However, if the event is `pygame.KEYDOWN` (key press event), you need to create an instance of `GameLoopEvents.KeyControls` in your your `GameLoopEvents` object, and register the keys to listen to. `GameLoopEvents.KeyControls.register_key` takes in a pygame key code (i.e., `pygame.K_*` constants) and the event handler function. This `KeyControls` object is then registered to the keydown event in `attach_event_handlers`.
 
 A list of key codes (that which you associate with `GameLoopEvents.KEYCODE`) can be found [here](http://www.pygame.org/docs/ref/key.html).
 
