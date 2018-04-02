@@ -1,4 +1,4 @@
-From commit 1b1c9adb11b2e5dba5032379c6b1e93b93d1cf68 (with additions)
+Largely from commit 1b1c9adb11b2e5dba5032379c6b1e93b93d1cf68 (with additions and modifications):
 
 Milestone1, as tagged, should be considered version 0.1.0.
 
@@ -10,7 +10,7 @@ Patches and minor versions (whichever needs updating) will be updated weekly.
 Again, they will only be updated, if and only if changes which merit that
 update were pushed within the week.
 
-During the week, the version string will have a "-dev" suffix and is usually a patch increment from the previous release. A commit will be made on Sundays (usually GMT+8) removing the "-dev" suffix marking off the version increment as final if and only if the build is passing. If, during the week, a feature was completed, the minor (or even major!) version number will also be updated.
+In the development branch, the _current_ version string will have a "-dev" suffix. This suffix will be removed upon the release of a new version, with the appropriate version bumps. This means that version x.y.z-dev is the development version _after_ the release of version x.y.z.
 
 Missing tests/coverage are considered bugs.
 
