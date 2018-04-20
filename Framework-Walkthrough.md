@@ -8,9 +8,16 @@ from components.core import *
 config = GameConfig()
 model = GameModel()
 screen = GameScreen(config, model)
-loop_events = GameLoopEvents(config, screen)
+loop_events = GameLoopEvents(screen)
 loop = GameLoop(loop_events)
 loop.go()
+```
+
+Or even more succinctly (if not entirely Pythonic):
+
+```python
+from components.core import *
+GameLoop(GameLoopEvents(GameScreen(GameConfig(), GameModel()))).go()
 ```
 
 The created objects are explained below. Note that in actual usage, you may want to take in different arguments for your components. The descriptions below describe the classes as written in `components.core`.
@@ -58,7 +65,7 @@ At the end, the most you should have with `GameScreen` are some animations. No u
 Because to add user control you must subclass...
 
 # GameLoopEvents
-The constructor for `GameLoopEvents` takes in a `GameConfig` object and a `GameScreen` object. There are several methods in `GameLoopEvents` which you must note.
+The constructor for `GameLoopEvents` takes in a `GameScreen` object. There are several methods in `GameLoopEvents` which you must note.
 
 First, you need to define the condition for which your main [_game_ loop](http://www.koonsolo.com/news/dewitters-gameloop/) should keep on going in method `loop_invariant`. This method simply returns a boolean on whether your loop should proceed or not. This class also features a way to kill the _whole app_ (not just the game loop). See dedicated subsection below.
 
