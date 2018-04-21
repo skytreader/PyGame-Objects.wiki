@@ -17,3 +17,9 @@ Missing tests/coverage are considered bugs.
 New features do not increment the minor version until complete. So long as it is a work in progress it can only increment the patch version.
 
 Lastly, for purposes of personal superstition, the version string components will skip numbers which follow the regex pattern `5+`. :stuck_out_tongue_winking_eye: 
+
+## Docker images
+
+Docker images are available at [skytreader/pygame-objects](https://hub.docker.com/r/skytreader/pygame-objects/). The latest version is tagged as `latest` and every release version will also be tagged appropriately. The `experimental` version is highly unstable and come with no guarantees.
+
+Docker images are updated as soon as the corresponding version is pushed to master.
