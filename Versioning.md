@@ -1,5 +1,7 @@
 Largely from commit 1b1c9adb11b2e5dba5032379c6b1e93b93d1cf68 (with additions and modifications):
 
+**Version is defined in `components/__init__.py`.**
+
 Milestone1, as tagged, should be considered version 0.1.0.
 
 We are skipping straight to minor version 0.3.0 because between Milestone1 and
