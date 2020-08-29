@@ -1,6 +1,4 @@
-Largely from commit 1b1c9adb11b2e5dba5032379c6b1e93b93d1cf68 (with additions and modifications):
-
-**Version is defined in `components/__init__.py`.**
+Follow [semver](https://semver.org/). Version is defined in `components/__init__.py` as well as `setup.py`.
 
 Milestone1, as tagged, should be considered version 0.1.0.
 
@@ -19,6 +17,8 @@ Missing tests/coverage are considered bugs.
 New features do not increment the minor version until complete. So long as it is a work in progress it can only increment the patch version.
 
 Lastly, for purposes of personal superstition, the version string components will skip numbers which follow the regex pattern `5+`. :stuck_out_tongue_winking_eye: 
+
+See also: commit 1b1c9adb11b2e5dba5032379c6b1e93b93d1cf68
 
 ## Docker images
 
